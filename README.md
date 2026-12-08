@@ -57,3 +57,7 @@ https://github.com/vercel/components.build
 https://github.com/enesozturk/dimensional-drawing
 
 https://github.com/warpdotdev/common-skills
+
+https://github.com/wondelai/skills
+
+https://github.com/davidondrej/skills

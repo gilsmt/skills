@@ -59,6 +59,10 @@ isolation, first write down all the ways it could fail, then write the code.
 
 Never mock the database in tests.
 
+Do not mock modules to test your own code — import and call the function
+directly. When a real external boundary must be replaced, inject a fake at
+that boundary instead of mocking the module that uses it.
+
 ## Authoring gate — before adding a test
 
 A missing answer means do not add it yet:
@@ -188,7 +192,7 @@ Tests that acquire resources must clean them up.
 - [ ] Fast reset (transaction rollback) between integration tests
 - [ ] E2E covers golden path; doesn't try to cover everything
 - [ ] No sleep() band-aids; flakes are bugs to fix
-- [ ] Time / random / network injected, not real
+- [ ] Time / random / network injected, not real (tests run deterministic and offline)
 - [ ] Coverage isn't the goal; bug recurrence is
 
 <!-- Lessons merged from https://github.com/openclaw/openclaw/blob/main/.agents/skills/test-audit/SKILL.md: authoring gate, junk patterns, retention bar, owner-boundary, regression discipline, test-only seams. OpenClaw-specific workflow (CAMPAIGN.md, run-vitest, crabbox, autoreview, PR flow) intentionally omitted. -->

@@ -51,4 +51,4 @@ that measurably helps agents find things.
 Never refactor toward abstraction unasked. Never extract helpers, constants or components from code you were
 not asked to touch. On meeting a wrong abstraction, prefer inlining it back into its callers over extending it.
 Removing a feature: delete every type, handler, token or layer left with no other user.
-Nothing "for future flexibility". Wait for the third concrete case.
+Nothing "for future flexibility" or speculative abstraction. Wait for the third concrete case.

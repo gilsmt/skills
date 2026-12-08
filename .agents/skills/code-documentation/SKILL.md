@@ -24,8 +24,8 @@ When refactoring or moving code, preserve existing comments unless they are expl
 No em-dash. Avoid any two-part phrase joined by a dash, like `# do the thing — it's faster`. Use a connective instead ("because", "so that", "which means", "to avoid").
 
 - ❌ `# batch here — avoids N+1`
-- ✅ `# batch here to avoid an N+1 against posthog_organizationmembership`
+- ✅ `# batch here to avoid an N+1 against module_organizationmembership`
 
 ## When you're tempted to comment
 
-Try, in order: (1) a better name, (2) a smaller function, (3) a type. Reach for a comment only when none of those can carry the meaning.
+Try, in order: (1) a better name, (2) a smaller function, (3) a type. Comment only when none of those can carry the meaning.
