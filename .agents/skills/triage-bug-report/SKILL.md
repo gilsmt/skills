@@ -12,7 +12,7 @@ Diagnose a bug report and decide the next action: verify against sources, reques
 
 ## Workflow
 
-1. Understand the issue
+1. Understand the issue carefully
 
 - Extract: title, body, repro steps, expected vs actual, environment, logs, and any attachments.
 - Note whether the report already includes logs or session details.
@@ -31,4 +31,4 @@ Diagnose a bug report and decide the next action: verify against sources, reques
 
 4. Respond
 
-- Provide a concise report of your findings and next steps.
+- Provide a concise report of your findings, reproduction status, and next steps.
