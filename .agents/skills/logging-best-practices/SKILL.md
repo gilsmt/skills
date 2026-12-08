@@ -3,7 +3,7 @@ name: logging-best-practices
 description: Use before implementing logs in a medium to large scale production system.
 ---
 
-<!-- Based on ["Logging sucks. And here's how to make it better."](https://loggingsucks.com/) by Boris Tane. -->
+<!-- Based on ["Logging sucks. And here's how to make it better."](https://loggingsucks.com/) by Boris Tane, and his [logging-best-practices skill](https://github.com/boristane/agent-skills/tree/main/skills/logging-best-practices). -->
 
 When helping with logging, observability, or debugging strategies, follow these principles:
 
