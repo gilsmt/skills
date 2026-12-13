@@ -1,6 +1,6 @@
 ---
 name: html-tools
-description: Build single-file HTML tools — self-contained HTML+JS+CSS applications that solve a specific problem without a build step. Use this skill whenever the user asks to build a utility, converter, viewer, debugger, or any small interactive web tool. Also trigger when the user says "build me a tool that...", "make a quick app for...", "I need a single-file HTML page that...", or wants to create something that could be hosted as a static file. This skill is specifically for practical, utility-focused tools (not landing pages, portfolios, or marketing sites — use frontend-design for those).
+description: Build single-file, no-build-step HTML+JS+CSS tools — small interactive utilities like converters, viewers, and debuggers. Use for static, hostable tools ("build me a tool that...").
 ---
 
 # HTML Tools
@@ -20,8 +20,6 @@ Use this when the user wants a **utility or tool** — something interactive tha
 - LLM-powered tools (calling OpenAI/Anthropic/Gemini APIs directly via CORS)
 - Developer utilities (regex testers, color pickers, encoding tools, hash generators)
 
-If the user wants a polished marketing page or portfolio, use the `frontend-design` skill instead.
-
 ## Core Principles
 
 1. **Single file**: All HTML, JS, and CSS in one `.html` file. Trivially copyable, hostable, and shareable.
@@ -39,21 +37,21 @@ If the user wants a polished marketing page or portfolio, use the `frontend-desi
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>[Tool Name]</title>
-    <!-- CDN dependencies with pinned versions -->
-    <style>
-        /* All CSS inline */
-    </style>
-</head>
-<body>
-    <!-- Tool UI -->
-    <script>
-        /* All JS inline */
-    </script>
-</body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>[Tool Name]</title>
+        <!-- CDN dependencies with pinned versions -->
+        <style>
+            /* All CSS inline */
+        </style>
+    </head>
+    <body>
+        <!-- Tool UI -->
+        <script>
+            /* All JS inline */
+        </script>
+    </body>
 </html>
 ```
 
@@ -64,27 +62,32 @@ Always include the viewport meta tag for mobile. Use semantic HTML where practic
 When building a tool, consider which patterns from `references/patterns.md` apply. Here is a quick decision framework:
 
 **How does data get in?**
+
 - User types/pastes text → paste input pattern
 - User has a file → file input pattern (no server needed, JS reads it directly)
 - Tool is configured by a link → URL parameter pattern
 - User drags something in → drag-and-drop pattern
 
 **How does data get out?**
+
 - User needs text output → copy-to-clipboard button (always include this)
 - User needs a file → downloadable file via Blob URL
 - User needs a visual → render directly in the page
 
 **Does the tool need to remember anything?**
+
 - Small state, shareable → persist in URL hash/query params
 - Larger state or secrets (API keys) → localStorage
 - Nothing → keep it stateless
 
 **Does the tool need external data?**
+
 - Public API with CORS → fetch directly from the browser
 - LLM API → store user's API key in localStorage, call API via CORS
 - No CORS on the API → explain limitation, suggest a proxy or different approach
 
 **Does the tool need heavy computation?**
+
 - Python logic → Pyodide (Python compiled to WebAssembly, loads from CDN)
 - Other compiled tools → check if a WebAssembly port exists (Tesseract.js, FFmpeg.wasm, etc.)
 - Pure JS is fine → just use it
@@ -107,7 +110,7 @@ When building an HTML tool, verify:
 
 ## Style Notes
 
-HTML tools are utilities, not showcases. Prioritize clarity and function over visual flair. A clean sans-serif font, sensible spacing, and clear visual hierarchy are enough. Don't over-design.
+Prioritize clarity and function over visual flair. Don't over-design.
 
 That said, the tool should look intentional, not broken. Use a system font stack, consistent padding, and visible interactive affordances (buttons look like buttons, inputs look like inputs).
 
