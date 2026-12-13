@@ -4,7 +4,7 @@ description: >-
     Final self-review of your own completed work before wrapping up or committing
     when the change is substantial or non-trivial. For genuinely small,
     low-risk, self-contained changes, use judgment and skip the full review when
-    it would not add meaningful confidence. Use ONLY after you have finished
+    it would not add meaningful confidence. ONLY after you have finished
     implementing and are about to stop — never at the start of a task, never
     mid-implementation, and never to plan upcoming work. Triggers:
     "self-review", "review your work", "before we commit", "wrap up", or when
