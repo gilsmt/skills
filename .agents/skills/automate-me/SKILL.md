@@ -1,7 +1,6 @@
 ---
 name: automate-me
 description: 'Use for "automate me", "create/update/refresh my -mode skill", "turn/capture my preferences or working style into a skill", or wanting agents to follow how the user works. Drafts or revises a personal -mode skill using stated preferences and optional evidence from recent workspace transcripts.'
-disable-model-invocation: true
 ---
 
 <!-- Based on https://github.com/cursor/plugins/blob/main/pstack/skills/automate-me/SKILL.md -->

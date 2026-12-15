@@ -1,7 +1,6 @@
 ---
 name: of-course
 description: Finds high-value obvious-in-hindsight fixes by hunting inconsistency and missed reuse. Use when reviewing a codebase for small surgical quality-of-life improvements, aligning divergent sibling paths, or when the user asks for "of course" improvements.
-disable-model-invocation: true
 ---
 
 # Of Course

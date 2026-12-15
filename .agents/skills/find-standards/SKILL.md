@@ -1,7 +1,6 @@
 ---
 name: find-standards
 description: Find how this problem is already solved, standards we could adopt, and the industry's best practices.
-disable-model-invocation: true
 ---
 
 Our #1 goal when desiging software is to keep our codebase and ecosystem small and design changes by analyzing tradeoffs around code, design, domain, dependencies, and/or infrastructure. We need to consider if we should:
