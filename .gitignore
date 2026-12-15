@@ -1,2 +1,10 @@
 node_modules
-.DS_STORE
+/.pnp
+.env
+backups
+.tmp
+tmp
+temp
+.DS_Store
+Thumbs.db
+*.pem
