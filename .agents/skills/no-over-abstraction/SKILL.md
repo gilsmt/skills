@@ -1,6 +1,6 @@
 ---
 name: no-over-abstraction
-description: Guides code changes toward simple, collocated implementations and helps decide when to introduce abstractions. Use when adding or modifying code, reviewing proposed abstractions, or considering extracting helpers, components, layers, or files.
+description: Micro boundary decision (should I add a boundary?). Use when adding or modifying code and deciding whether to introduce a function, constant, hook, component, file, or layer, or when reviewing a proposed extraction. Default to inline, collocated code. For where boundaries should go when splitting a feature or domain into modules, use decomposing-systems.
 ---
 
 # Do not over-abstract
@@ -12,11 +12,28 @@ a jump into another file is a round trip and a first read of new tokens; that, n
 is the bill. Measured: up to 5x on a one-value change, about 30% over a normal mix of work.
 Abstractions inside one file are nearly free for agents but still cost humans. Abstractions across files cost both.
 
+**Abstraction hides knowledge; indirection only moves it.** Extracting code is only
+indirection until its contract lets callers stop knowing its internals. Both add a
+boundary to jump across. Only abstraction pays for the jump.
+
+- **Indirection:** code is moved or renamed, but the caller must still open it to learn
+  its behavior, mutations, preconditions, or edge cases. You learn a second name and
+  save no knowledge: `createUser(name, email, age)` returning an object literal,
+  `STATUS_TO_TYPE[status]`, a wrapper that only forwards props.
+- **Abstraction:** a decision, invariant, or messy detail is hidden behind a contract
+  the caller can use safely without reading the implementation: `useAuth()` hiding
+  token refresh and expiry, `inTransaction()` hiding rollback and savepoints.
+  Inlining it would force each caller to relearn and repeat that detail.
+
+Test: mentally inline it. If the caller must know no more than before, it was
+indirection. If inlining forces the caller to handle a decision or invariant, it
+was abstraction.
+
 **Default: inline.** Add a function, constant, hook, component, class, file or layer only if at least one holds:
 
 - It hides non-trivial logic the caller should not have to read.
-- It is used in three or more places with identical intent. Two is not enough.
-- A likely change would otherwise land in three or more files that always change together.
+- It is used in two or more places with identical intent. Two is not enough.
+- A likely change would otherwise land in two or more files that always change together.
 - It names a well-known concept (`PI`, `HTTP_UNAUTHORIZED`), not a plain value.
 
 Otherwise inline it. When unsure, inline it. Duplication is cheaper than the wrong abstraction.

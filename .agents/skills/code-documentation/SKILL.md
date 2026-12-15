@@ -21,7 +21,9 @@ Never log change history or chat context in code — no "previously did X, now d
 
 When refactoring or moving code, preserve existing comments unless they are explicitly made obsolete by the change.
 
-No em-dash. Avoid any two-part phrase joined by a dash, like `# do the thing — it's faster`. Use a connective instead ("because", "so that", "which means", "to avoid").
+Do not document intended behavior as if it already exists.
+
+No em-dash (—) or double hyphens (--). Avoid any two-part phrase joined by a dash, like `# do the thing — it's faster`. Use a connective instead ("because", "so that", "which means", "to avoid").
 
 - ❌ `# batch here — avoids N+1`
 - ✅ `# batch here to avoid an N+1 against module_organizationmembership`

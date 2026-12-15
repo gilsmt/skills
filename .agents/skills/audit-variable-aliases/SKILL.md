@@ -7,7 +7,7 @@ description: Find and remove unnecessary variable aliases, especially renamed pr
 
 Remove a rename when both names describe the same value in the same role and
 the direct name resolves correctly everywhere. Keep a rename that makes a
-real distinction or protects a contract.
+real distinction or protects a contract. Ensure good naming conventions.
 
 1. **Find candidates.** Inspect destructuring (`{ value: localValue }`),
    direct rebinding (`const localValue = value`), and returned or forwarded
@@ -39,11 +39,3 @@ real distinction or protects a contract.
    Run the project's type check, scoped lint, and relevant tests. Report
    what changed, meaningful aliases kept, and checks not run. Do not
    rewrite unrelated code to make aliases disappear.
-
-**Safe:** `const { label: itemLabel } = item; return { title: itemLabel };`
-becomes `const { label } = item; return { title: label };`, provided the
-binding check passes. The outgoing key is still `title`.
-
-**Keep:** `const { label: itemLabel } = item;` followed by
-`sections.map(({ label }) => itemLabel + label)`. Replacing
-`itemLabel` with `label` here would read the section's label twice.
