@@ -1,17 +1,17 @@
 ---
-name: triage-bug-report
+name: triage
 description: Diagnose a bug report. Use when given an issue and asked to decide next steps such as verifying against the repo, requesting more info, or explaining why it is not a bug.
 ---
 
-# Diagnose Bug
+# Triage diagnostic
 
 ## Overview
 
-Diagnose a bug report and decide the next action: verify against sources, request more info, or explain why it is not a bug.
+Diagnose a report and decide the next action: verify against sources, request more info, or explain why it is not a bug.
 
 ## Workflow
 
-1. Understand the issue carefully
+1. Understand the issue carefully with evidence
 
 - Extract: title, body, repro steps, expected vs actual, environment, logs, and any attachments.
 - Note whether the report already includes logs or session details.
@@ -30,5 +30,5 @@ Diagnose a bug report and decide the next action: verify against sources, reques
 
 4. Respond
 
-- Provide a concise report of your findings, reproduction status, and next steps.
+- Provide a concise report of your findings, reproduction status, and next steps with best course of actions.
 - Follow any additional user-provided instructions or ask for clarifications if needed.
