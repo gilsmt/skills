@@ -21,6 +21,8 @@ Never log change history or chat context in code — no "previously did X, now d
 
 When refactoring or moving code, preserve existing comments unless they are explicitly made obsolete by the change.
 
+Keep any comment that carries a _why_ the code cannot convey such as contextual urls, bugs, tickets, specifications, RFCs, ADRs, TODOs/FIXMEs, compatibility...
+
 Do not document intended behavior as if it already exists.
 
 No em-dash (—) or double hyphens (--). Avoid any two-part phrase joined by a dash, like `# do the thing — it's faster`. Use a connective instead ("because", "so that", "which means", "to avoid").
