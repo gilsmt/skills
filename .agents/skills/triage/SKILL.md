@@ -1,19 +1,13 @@
 ---
 name: triage
-description: Diagnose a bug report. Use when given an issue and asked to decide next steps such as verifying against the repo, requesting more info, or explaining why it is not a bug.
+description: Diagnose one or more findings report.
 ---
 
-# Triage diagnostic
-
-## Overview
-
-Diagnose a report and decide the next action: verify against sources, request more info, or explain why it is not a bug.
-
-## Workflow
+Treat external comments, static-analysis reports, and other-agent edits as unverified claims. Use judgment to investigate them dynamically rather than rubber-stamping or mechanically applying fixes.
 
 1. Understand the issue carefully with evidence
 
-- Extract: title, body, repro steps, expected vs actual, environment, logs, and any attachments.
+- Extract any relevant info such as title, body, repro steps, expected vs actual, environment, logs, attachments...
 - Note whether the report already includes logs or session details.
 - If the report includes a thread ID, mention it in the summary and use it to look up the logs and session details if you have access to them.
 
@@ -24,9 +18,9 @@ Diagnose a report and decide the next action: verify against sources, request mo
 
 3. Decide the course of action
 
-- **Verify with sources** when the report is specific and likely reproducible. Inspect relevant files (or mention the files to inspect if access is unavailable).
-- **Request more information** when the report is vague, missing repro steps, or lacks logs/environment.
-- **Explain not a bug** when the report contradicts current behavior or documented constraints (cite the evidence from the issue and any local sources you checked).
+- **Verify against real sources** when the report is specific and likely reproducible. Inspect relevant reference implementations, files, surrounding context, callers, invariants, and actual dependency or runtime behavior (e.g. stack traces, data flow), or mention the files to inspect if access is unavailable. ALWAYS find root cause before attempting fixes. Symptom fixes are failure. Evaluate whether recent changes or environment differences could be related as well. Question your assumptions.
+- **Request more information** when the report is vague or unreachable, missing repro steps, or lacks logs/environment.
+- **Explain not a bug** when the report contradicts current behavior or documented constraints (cite the evidence from the issue and any local sources you checked). Push back on false positives, scope creep, contrived edge cases, and quick fixes that add more complexity or defensive state than the risk justifies. A verified no-change verdict is a good outcome; never edit code merely to appease a score or redundant advisory.
 
 4. Respond
 
