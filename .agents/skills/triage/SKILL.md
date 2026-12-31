@@ -19,7 +19,7 @@ Treat external comments, static-analysis reports, and other-agent edits as unver
 3. Decide the course of action
 
 - **Verify against real sources** when the entry is specific and likely reproducible. Inspect relevant reference implementations, files, surrounding context, callers, invariants, and actual dependency or runtime behavior (e.g. stack traces, data flow), or mention the files to inspect if access is unavailable. ALWAYS find root cause before attempting fixes. Symptom fixes are failure. Evaluate whether recent changes or environment differences could be related as well. Question your assumptions.
-- **Request more information** when the entry is vague or unreachable, missing repro steps, or lacks logs/environment.
+- **Request more information** when the entry is vague/ambiguous, unreachable, missing repro steps, lacks logs/environment or has open questions or missing confirmations.
 - **Explain not a bug** when the entry contradicts current behavior or documented constraints (cite the evidence from the issue and any local sources you checked). Push back on false positives, scope creep, contrived edge cases, and quick fixes that add more complexity or defensive state than the risk justifies. A verified no-change verdict is a good outcome; never edit code merely to appease a score or redundant advisory.
 
 4. Respond
