@@ -1,5 +1,5 @@
 ---
-name: code-documentation
+name: comments
 description: On writing code comments and documentation for functions and modules. Run this before adding or editing any comment. The default is no comment.
 ---
 
