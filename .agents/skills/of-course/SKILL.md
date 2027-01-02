@@ -5,7 +5,7 @@ description: Finds high-value obvious-in-hindsight fixes by hunting inconsistenc
 
 # Of Course
 
-Find the single smallest change that, once seen, feels obvious — a quality-of-life fix that aligns code with how it clearly already intends to behave.
+Find the smallest change that, once seen, feels obvious — a quality-of-life fix that aligns code with how it clearly already intends to behave.
 
 This is not a feature skill. This is not a refactor skill. If the fix needs a new abstraction, it is the wrong fix — keep looking.
 
@@ -39,9 +39,9 @@ Search in this order. Prefer grep/glob and parallel subagents over reading at ra
 2. **Existing machinery unused where it should be.** Inventory helpers, utilities, constants, and patterns already in the repo. Find the spot that reimplements one badly or skips it. The best fix applies something already there and adds no new abstraction.
 3. **Behavior that contradicts user intent.** Find cases where reasonable, even documented, usage silently does the wrong thing (e.g. string `"false"` treated as truthy). The gap between what a user obviously meant and what the code does is where these fixes live.
 
-Rank candidates by: obviousness once seen > smallness of diff > confidence in safety. Keep only the single best.
+Rank candidates by: obviousness once seen > smallness of diff > confidence in safety. Prefer the single best candidate to keep changes focused, but include identical sibling instances of the same inconsistency instead of leaving them behind.
 
-### 3. Prove the best candidate
+### 3. Prove each candidate
 
 Ground every claim in code actually read. Cite `file:line` for:
 
@@ -49,16 +49,16 @@ Ground every claim in code actually read. Cite `file:line` for:
 - The divergent path (Y should match but does it that way).
 - The existing helper/constant to reuse, with its definition site.
 
-Then write a minimal reproduction showing wrong behavior vs. correct expected behavior side by side. Do not proceed without one.
+When practical, write a minimal reproduction showing wrong behavior vs. expected behavior side by side. For config, UI, or other hard-to-reproduce layers, verify the mismatch directly from the code and concrete inputs rather than blocking on a harness.
 
 ### 4. Fix surgically
 
-- Smallest diff that removes the inconsistency. Prefer 1–5 lines.
+- Smallest diff that removes the inconsistency. Prefer 1–5 lines per site.
 - Reuse the existing helper/constant/pattern. No new abstraction, no new dependency.
 - Must be explainable in one sentence that makes the reader think "oh, obviously."
 
 ### 5. Validate safety and lock it down
 
 - Confirm existing/correct inputs behave exactly as before — only the mishandled case changes.
-- Write the regression test before the fix, watch it fail, apply the fix, watch it pass.
+- Prefer a regression test that fails before the fix and passes after when the code is reasonably testable; for config, UI, or untestable layers, rely on the most direct check available instead of forcing a test.
 - Run the repo's gate: lint, type-check, affected tests.

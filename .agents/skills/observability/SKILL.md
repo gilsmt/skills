@@ -1,6 +1,6 @@
 ---
-name: logging-best-practices
-description: Use before implementing logs in a medium to large scale production system.
+name: observability
+description: Use before implementing observability traces or logs in a medium to large scale production system.
 ---
 
 <!-- Based on ["Logging sucks. And here's how to make it better."](https://loggingsucks.com/) by Boris Tane, and his [logging-best-practices skill](https://github.com/boristane/agent-skills/tree/main/skills/logging-best-practices). -->
@@ -21,72 +21,75 @@ Emit one context-rich event per request per service. Build it throughout the req
 
 ```typescript
 // Bad: scattered lines with no shared context
-console.log('checkout started');
-console.log('user fetched', user.id);
+console.log("checkout started");
+console.log("user fetched", user.id);
 
 // Good: middleware owns the event lifecycle and emits exactly once
 app.use(async (req, res, next) => {
-  const startedAt = Date.now();
-  const event: Record<string, unknown> = {
-    event: 'http_request',
-    request_id: req.id,
-    method: req.method,
-    path: req.path,
-    ...envContext, // service, environment, version, region, commit hash, deployment, instance
-  };
-  res.locals.event = event;
+    const startedAt = Date.now();
+    const event: Record<string, unknown> = {
+        event: "http_request",
+        request_id: req.id,
+        method: req.method,
+        path: req.path,
+        ...envContext, // service, environment, version, region, commit hash, deployment, instance
+    };
+    res.locals.event = event;
 
-  try {
-    await next();
-    event.status_code = res.statusCode;
-    event.outcome = res.statusCode < 400 ? 'success' : 'error';
-  } catch (error) {
-    event.status_code = 500;
-    event.outcome = 'error';
-    event.error = { type: (error as Error).name, message: (error as Error).message };
-    next(error);
-  } finally {
-    event.duration_ms = Date.now() - startedAt;
-    logger.info(event);
-  }
+    try {
+        await next();
+        event.status_code = res.statusCode;
+        event.outcome = res.statusCode < 400 ? "success" : "error";
+    } catch (error) {
+        event.status_code = 500;
+        event.outcome = "error";
+        event.error = {
+            type: (error as Error).name,
+            message: (error as Error).message,
+        };
+        next(error);
+    } finally {
+        event.duration_ms = Date.now() - startedAt;
+        logger.info(event);
+    }
 });
 
 // Handler: only enrich with business context
-app.post('/checkout', async (req, res) => {
-  const event = res.locals.event;
-  const user = res.locals.user; // set by auth middleware
-  const cart = await getCart(user.id);
+app.post("/checkout", async (req, res) => {
+    const event = res.locals.event;
+    const user = res.locals.user; // set by auth middleware
+    const cart = await getCart(user.id);
 
-  event.user = { id: user.id, plan: user.plan };
-  event.cart = { total_cents: cart.total };
-  event.payment = await charge(cart);
-  res.status(200).json({ ok: true });
+    event.user = { id: user.id, plan: user.plan };
+    event.cart = { total_cents: cart.total };
+    event.payment = await charge(cart);
+    res.status(200).json({ ok: true });
 });
 ```
 
 - Middleware owns the event lifecycle and emission; handlers only add business context
 - Use one logger configured at startup
 - Include deployment and runtime context in every event so incidents correlate with releases:
-  - commit hash, service version, deployment ID
-  - region, availability zone, instance ID
-  - environment and stage
+    - commit hash, service version, deployment ID
+    - region, availability zone, instance ID
+    - environment and stage
 
 ```json
 {
-  "timestamp": "2025-01-15T10:23:45.612Z",
-  "level": "info",
-  "event": "checkout_completed",
-  "request_id": "req_8bf7ec2d",
-  "trace_id": "abc123",
-  "service": "checkout-service",
-  "environment": "prod",
-  "method": "POST",
-  "path": "/api/checkout",
-  "status_code": 200,
-  "duration_ms": 1247,
-  "user_ref": "usr_7k2",
-  "cart": { "item_count": 3, "total_cents": 15999 },
-  "payment": { "provider": "stripe", "latency_ms": 1089, "attempt": 1 }
+    "timestamp": "2025-01-15T10:23:45.612Z",
+    "level": "info",
+    "event": "checkout_completed",
+    "request_id": "req_8bf7ec2d",
+    "trace_id": "abc123",
+    "service": "checkout-service",
+    "environment": "prod",
+    "method": "POST",
+    "path": "/api/checkout",
+    "status_code": 200,
+    "duration_ms": 1247,
+    "user_ref": "usr_7k2",
+    "cart": { "item_count": 3, "total_cents": 15999 },
+    "payment": { "provider": "stripe", "latency_ms": 1089, "attempt": 1 }
 }
 ```
 

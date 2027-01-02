@@ -1,6 +1,6 @@
 ---
 name: reliable-systems
-description: How to think about reliable systems in domain models. Use when designing state management, type systems, domain boundaries, error handling, or service contracts. Triggers on discussions of React state, backend data flow, database design, making illegal states unrepresentable, deriving values instead of storing them, preventing bugs through types, diagnosing why a retry or timeout or threshold change did not fix a production problem, or diagnosing oscillation, runaway growth, and cascading failure.
+description: How to think about reliable systems in domain models.
 ---
 
 # How to think about reliability
@@ -25,8 +25,8 @@ If a value can be computed from existing data, do not store it. Derive it on dem
 let count = 0;
 let doubled = 0;
 function setCount(value: number) {
-  count = value;
-  doubled = value * 2;
+    count = value;
+    doubled = value * 2;
 }
 ```
 
@@ -168,16 +168,16 @@ Separate types so illegal combinations are untypeable and caught at compile time
 ```typescript
 // Bad: action can have edit fields even when it's not an edit
 interface Action {
-  type: "create" | "edit" | "delete";
-  targetId?: string; // only meaningful for edit/delete
-  payload?: unknown; // only meaningful for create/edit
+    type: "create" | "edit" | "delete";
+    targetId?: string; // only meaningful for edit/delete
+    payload?: unknown; // only meaningful for create/edit
 }
 
 // Good: each action shape is enforced by the type system
 type Action =
-  | { type: "create"; payload: unknown }
-  | { type: "edit"; targetId: string; payload: unknown }
-  | { type: "delete"; targetId: string };
+    | { type: "create"; payload: unknown }
+    | { type: "edit"; targetId: string; payload: unknown }
+    | { type: "delete"; targetId: string };
 ```
 
 ### Model state machines in types
@@ -190,26 +190,26 @@ type VpnStatus = "disconnected" | "connecting" | "connected";
 
 // Good: each state is a distinct type; transitions are typed methods
 class VpnDisconnected {
-  connect(): VpnConnecting {
-    return new VpnConnecting();
-  }
+    connect(): VpnConnecting {
+        return new VpnConnecting();
+    }
 }
 
 class VpnConnecting {
-  private constructor() {}
-  onConnected(): VpnConnected {
-    return new VpnConnected();
-  }
-  onTimeout(): VpnDisconnected {
-    return new VpnDisconnected();
-  }
+    private constructor() {}
+    onConnected(): VpnConnected {
+        return new VpnConnected();
+    }
+    onTimeout(): VpnDisconnected {
+        return new VpnDisconnected();
+    }
 }
 
 class VpnConnected {
-  private constructor() {}
-  disconnect(): VpnDisconnected {
-    return new VpnDisconnected();
-  }
+    private constructor() {}
+    disconnect(): VpnDisconnected {
+        return new VpnDisconnected();
+    }
 }
 ```
 
@@ -243,13 +243,13 @@ import { NamedError } from "@/lib/common/error";
 // Domain errors are independent of any transport. They describe what went wrong
 // in the business, not what status code a caller should receive.
 export class InsufficientFunds extends NamedError.create(
-  "InsufficientFunds",
-  z.object({ requestedAmount: z.number(), availableBalance: z.number() }),
+    "InsufficientFunds",
+    z.object({ requestedAmount: z.number(), availableBalance: z.number() }),
 ) {}
 
 export class DuplicateRequest extends NamedError.create(
-  "DuplicateRequest",
-  z.object({ requestId: z.string() }),
+    "DuplicateRequest",
+    z.object({ requestId: z.string() }),
 ) {}
 ```
 
@@ -258,21 +258,21 @@ export class DuplicateRequest extends NamedError.create(
 // Pure service: knows nothing about HTTP, cron, or queues.
 // It speaks in domain types and domain failures.
 export async function processPayment(input: PaymentInput) {
-  const account = await getAccount(input.accountId);
+    const account = await getAccount(input.accountId);
 
-  if (account.balance < input.amount) {
-    throw new InsufficientFunds({
-      requestedAmount: input.amount,
-      availableBalance: account.balance,
-    });
-  }
+    if (account.balance < input.amount) {
+        throw new InsufficientFunds({
+            requestedAmount: input.amount,
+            availableBalance: account.balance,
+        });
+    }
 
-  const existing = await findRequest(input.requestId);
-  if (existing) {
-    throw new DuplicateRequest({ requestId: input.requestId });
-  }
+    const existing = await findRequest(input.requestId);
+    if (existing) {
+        throw new DuplicateRequest({ requestId: input.requestId });
+    }
 
-  // ... persist, publish events, etc.
+    // ... persist, publish events, etc.
 }
 ```
 
@@ -283,37 +283,37 @@ export async function processPayment(input: PaymentInput) {
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
-  const input = await request.json();
+    const input = await request.json();
 
-  try {
-    const result = await processPayment(input);
-    return NextResponse.json(result);
-  } catch (error) {
-    // Use serializable name checks instead of `instanceof` so error
-    // identity survives bundling, serialization, and worker boundaries.
-    if (
-      error instanceof InsufficientFunds ||
-      error.name === "InsufficientFunds"
-    ) {
-      // 402 is meaningful here because this *is* an HTTP request.
-      return NextResponse.json(
-        { error: "InsufficientFunds", data: error.data },
-        { status: 402 },
-      );
+    try {
+        const result = await processPayment(input);
+        return NextResponse.json(result);
+    } catch (error) {
+        // Use serializable name checks instead of `instanceof` so error
+        // identity survives bundling, serialization, and worker boundaries.
+        if (
+            error instanceof InsufficientFunds ||
+            error.name === "InsufficientFunds"
+        ) {
+            // 402 is meaningful here because this *is* an HTTP request.
+            return NextResponse.json(
+                { error: "InsufficientFunds", data: error.data },
+                { status: 402 },
+            );
+        }
+
+        if (
+            error instanceof DuplicateRequest ||
+            error.name === "DuplicateRequest"
+        ) {
+            return NextResponse.json(
+                { error: "DuplicateRequest", data: error.data },
+                { status: 409 },
+            );
+        }
+
+        throw error;
     }
-
-    if (
-      error instanceof DuplicateRequest ||
-      error.name === "DuplicateRequest"
-    ) {
-      return NextResponse.json(
-        { error: "DuplicateRequest", data: error.data },
-        { status: 409 },
-      );
-    }
-
-    throw error;
-  }
 }
 ```
 
@@ -322,34 +322,34 @@ export async function POST(request: Request) {
 // The same service, invoked from a cron job. No status codes, no HTTP leakage.
 // The cron job logs, retries, or alerts based on the domain error type.
 export async function retryFailedPayments() {
-  for (const job of await getPendingJobs()) {
-    try {
-      await processPayment(job.input);
-    } catch (error) {
-      // Use serializable name checks instead of `instanceof` so error
-      // identity survives bundling, serialization, and worker boundaries.
-      if (
-        error instanceof InsufficientFunds ||
-        error.name === "InsufficientFunds"
-      ) {
-        // Business decision: skip and notify the user out-of-band.
-        await notifyUser(job.userId, "payment_failed", error.data);
-        continue;
-      }
+    for (const job of await getPendingJobs()) {
+        try {
+            await processPayment(job.input);
+        } catch (error) {
+            // Use serializable name checks instead of `instanceof` so error
+            // identity survives bundling, serialization, and worker boundaries.
+            if (
+                error instanceof InsufficientFunds ||
+                error.name === "InsufficientFunds"
+            ) {
+                // Business decision: skip and notify the user out-of-band.
+                await notifyUser(job.userId, "payment_failed", error.data);
+                continue;
+            }
 
-      if (
-        error instanceof DuplicateRequest ||
-        error.name === "DuplicateRequest"
-      ) {
-        // Idempotency: safe to mark as done.
-        await markComplete(job.id);
-        continue;
-      }
+            if (
+                error instanceof DuplicateRequest ||
+                error.name === "DuplicateRequest"
+            ) {
+                // Idempotency: safe to mark as done.
+                await markComplete(job.id);
+                continue;
+            }
 
-      // Unknown error: let the runner retry or page on-call.
-      throw error;
+            // Unknown error: let the runner retry or page on-call.
+            throw error;
+        }
     }
-  }
 }
 ```
 
@@ -401,27 +401,27 @@ The solution I reach for most often is **records of functions**. Instead of expo
 // A concrete function gives you no leverage.
 // You can call it, or you can forget to call it. Those are your options.
 async function sendRequest(req: Request): Promise<Response> {
-  // ...
+    // ...
 }
 ```
 
 ```ts
 // A record of functions gives you all of it.
 interface HttpClient {
-  sendRequest(req: Request): Promise<Response>;
-  close(): Promise<void>;
+    sendRequest(req: Request): Promise<Response>;
+    close(): Promise<void>;
 }
 
 function createHttpClient(): HttpClient {
-  const manager = new ConnectionManager();
-  return {
-    async sendRequest(req) {
-      // ...
-    },
-    async close() {
-      await manager.close();
-    },
-  };
+    const manager = new ConnectionManager();
+    return {
+        async sendRequest(req) {
+            // ...
+        },
+        async close() {
+            await manager.close();
+        },
+    };
 }
 ```
 
@@ -429,15 +429,15 @@ Now you can wrap it without touching the implementation:
 
 ```ts
 function withMetrics(client: HttpClient): HttpClient {
-  return {
-    sendRequest: async (req) => {
-      const start = performance.now();
-      const res = await client.sendRequest(req);
-      console.log(`request took ${performance.now() - start}ms`);
-      return res;
-    },
-    close: () => client.close(),
-  };
+    return {
+        sendRequest: async (req) => {
+            const start = performance.now();
+            const res = await client.sendRequest(req);
+            console.log(`request took ${performance.now() - start}ms`);
+            return res;
+        },
+        close: () => client.close(),
+    };
 }
 ```
 

@@ -20,16 +20,11 @@ Use:
 ```
 
 - Scope is optional. Add `!` before `:` for a breaking change.
-- Write the subject in imperative, present tense; capitalize it, omit the
-  trailing period, and keep it at 70 characters or fewer.
+- Write the subject in imperative, present tense; capitalize it, omit the trailing period, and keep it at 70 characters or fewer.
 - Keep every line under 100 characters.
-- Use the body only when useful. Explain what changed and why, including
-  previous behavior or motivation when it helps.
-- Never include customer or organization names, user emails, support ticket
-  contents, secrets, or PII. Describe the technical symptom instead.
+- Use the body only when useful. Explain what changed and why, including previous behavior or motivation when it helps.
+- Never include customer or organization names, user emails, support ticket contents, secrets, or PII. Describe the technical symptom instead.
 
-Allowed types: `feat`, `fix`, `ref`, `perf`, `docs`, `test`, `build`,
-`ci`, `chore`, `style`, `meta`, `license`, and `revert`.
+Allowed types: `feat`, `fix`, `ref`, `perf`, `docs`, `test`, `build`, `ci`, `chore`, `style`, `meta`, `license`, and `revert`.
 
-Use `ref` for refactoring without behavior changes, `style` for formatting
-without logic changes, and `meta` for repository metadata.
+Use `ref` for refactoring without behavior changes, `style` for formatting without logic changes, and `meta` for repository metadata.

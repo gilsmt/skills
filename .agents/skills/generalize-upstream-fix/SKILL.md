@@ -19,15 +19,13 @@ Out of scope: the library's own implementation, wherever a copy appears in the w
 
 If the upstream patch touches a file, the local copy of that implementation is out of scope for this skill.
 
-Do not edit library source to fix the library locally. The edit is overwritten when the dependency is reinstalled or updated, and the upstream fix already belongs upstream.
-
 The only exception is an explicit user request to backport the patch to a named copy that this repo maintains. Treat that as a separate task, not as generalization.
 
 ## Workflow
 
 1. Read upstream
 
-- Fetch the patch (`.patch` URL), not the discussion page.
+- Fetch the patch.
 - Use the patch only to state the bug class in one sentence per fix (e.g. "function value mistaken for state updater", "document-scoped lookup misses shadow trees").
 - Do not apply the patch, and do not copy its diff into any local copy of the library.
 
@@ -41,7 +39,6 @@ The only exception is an explicit user request to backport the patch to a named 
 3. Verify each candidate
 
 - Read each call site and its callers, not snippets.
-- A candidate counts only if the defect is in our code. If the defect sits inside the library implementation, the verdict is out of scope.
 - Question every assumption (check the helper's real implementation, confirm zero importers before deleting, confirm clean tree before editing).
 - A no-change verdict beats a speculative fix (YAGNI).
 
